@@ -843,11 +843,12 @@ CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY,actor INTEGER,action TEX
     console.log(dest);
   } else if(env.VERCEL) return app; else return app.listen(port, env.HOST || "127.0.0.1", () => console.log(origin));
 }
-let startup; module.exports = env.VERCEL ? (req,res)=>(startup ||= main()).then(app=>app(req,res)).catch(()=>res.status(500).end("Service unavailable")) : main;
+let startup; module.exports = env.VERCEL ? (req,res)=>(startup ||= main()).then(app=>app(req,res)).catch(e=>{console.error("Startup",e.code,e.message);res.status(500).end("Service unavailable")}) : main;
 if (require.main === module)
   main().catch((e) => {
     console.error("Inicialização:", e.code || e.message);
     process.exitCode = 1;
   });
+
 
 
