@@ -15,3 +15,5 @@ model/*.exe
 390.png
 review.png
 wave*.png
+.vercel
+.env*

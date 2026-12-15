@@ -9,7 +9,7 @@ const env = process.env,
   prod = env.NODE_ENV === "production",
   port = Number(env.PORT || 3080),
   origin = env.ORIGIN || "http://localhost:" + port;
-const dir = path.resolve(env.DATA_DIR || (prod ? "storage" : "sandbox"));
+const dir = path.resolve(env.DATA_DIR || (env.VERCEL ? "/tmp/seubeat" : prod ? "storage" : "sandbox"));
 if (!prod && !["localhost", "127.0.0.1", undefined].includes(env.HOST))
   throw Error("Sandbox apenas local");
 const localAuth =
@@ -17,7 +17,7 @@ const localAuth =
   port === 3081 &&
   origin === "http://localhost:3081" &&
   env.CHECKOUT_ENABLED === "no";
-if (prod && ((!localAuth && !origin.startsWith("https://")) || !env.DATA_DIR))
+if (prod && ((!localAuth && !origin.startsWith("https://")) || (!env.DATA_DIR && !env.VERCEL)))
   throw Error("Configure ORIGIN HTTPS e DATA_DIR");
 if (dir.toLowerCase().startsWith(path.resolve("public").toLowerCase()))
   throw Error("Use armazenamento privado");
@@ -841,12 +841,13 @@ CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY,actor INTEGER,action TEX
       if (/^[a-f0-9-]{36}\.(wav|mp3|zip)$/.test(file))
         fs.copyFileSync(path.join(dir, file), path.join(dest, file));
     console.log(dest);
-  } else
-    return app.listen(port, env.HOST || "127.0.0.1", () => console.log(origin));
+  } else if(env.VERCEL) return app; else return app.listen(port, env.HOST || "127.0.0.1", () => console.log(origin));
 }
-module.exports = main;
+let startup; module.exports = env.VERCEL ? (req,res)=>(startup ||= main()).then(app=>app(req,res)).catch(()=>res.status(500).end("Service unavailable")) : main;
 if (require.main === module)
   main().catch((e) => {
     console.error("Inicialização:", e.code || e.message);
     process.exitCode = 1;
   });
+
+
