@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+!.env.example
+storage/
+sandbox/
+*.sqlite*
+*.log
+*.err
+supabase/.temp/
+
+model/*.obj
+model/*.exe
+1440.png
+390.png
+review.png
+wave*.png

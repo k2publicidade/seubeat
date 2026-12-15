@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="SeuBeat — marketplace de criação musical"
+    />
+    <title>SeuBeat — Toda música começa aqui</title>
+    <link rel="icon" href="assets/symbol.jpg" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="home.css" />
+  </head>
+  <body>
+    <header class="top">
+      <button class="brand" onclick="go('home')" aria-label="Início">
+        <img src="assets/wordmark.jpg" alt="SeuBeat" />
+      </button>
+      <nav id="nav"></nav>
+      <div class="topActions">
+        <button
+          class="icon mobile"
+          aria-label="Abrir menu"
+          onclick="document.body.classList.toggle('menu-open')"
+        >
+          <i data-lucide="menu"></i></button
+        ><button
+          class="icon mobile"
+          aria-label="Minha conta"
+          onclick="go('account')"
+        >
+          <i data-lucide="circle-user-round"></i></button
+        ><button
+          class="icon desktop"
+          onclick="go('favorites')"
+          title="Favoritos"
+        >
+          <i data-lucide="heart"></i></button
+        ><button
+          aria-label="Carrinho"
+          class="icon carticon"
+          onclick="go('cart')"
+          title="Carrinho"
+        >
+          <i data-lucide="shopping-bag"></i
+          ><span id="cartCount">0</span></button
+        ><button class="outline desktop" onclick="go('account')">
+          <span id="identity">Entrar</span></button
+        ><button class="primary" onclick="go('studio')">
+          <i data-lucide="upload"></i> Vender beats
+        </button>
+      </div>
+    </header>
+    <div class="shell">
+      <aside id="sidebar"></aside>
+      <main id="main">
+        <noscript
+          ><section class="hero">
+            <div class="sound"></div>
+            <h1>Seu som<br />começa <span class="green">aqui.</span></h1>
+          </section>
+          <p>
+            Ative o JavaScript para explorar o catálogo e ouvir as prévias.
+          </p></noscript
+        >
+      </main>
+    </div>
+    <footer id="player">
+      <div class="now">
+        <div class="thumbnail" id="nowArt"></div>
+        <div>
+          <b id="nowTitle">Escolha seu próximo beat</b
+          ><small id="nowArtist">Player SeuBeat</small>
+        </div>
+        <button
+          class="icon"
+          id="nowHeart"
+          onclick="if (current !== null) favorite(current);"
+        >
+          ♡
+        </button>
+      </div>
+      <div class="transport">
+        <div class="controls">
+          <button class="icon" onclick="stepTrack(-1)" aria-label="Anterior">
+            |◀</button
+          ><button
+            class="round"
+            id="playButton"
+            onclick="toggleAudio()"
+            aria-label="Reproduzir"
+          >
+            ▶</button
+          ><button class="icon" onclick="stepTrack(1)" aria-label="Próximo">
+            ▶|
+          </button>
+        </div>
+        <div class="timeline">
+          <small id="time">0:00</small
+          ><input
+            id="progress"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            aria-label="Progresso"
+          /><small id="duration">0:00</small>
+        </div>
+      </div>
+      <div class="volume">
+        <small><i data-lucide="volume-2"></i></small
+        ><input
+          id="volume"
+          type="range"
+          min="0"
+          max="100"
+          value="65"
+          aria-label="Volume"
+        /><button
+          class="outline desktop"
+          onclick="if (current !== null) detail(current);"
+        >
+          Ver licenças
+        </button>
+      </div>
+    </footer>
+    <div
+      id="modal"
+      class="modal"
+      onclick="if (event.target === this) closeModal();"
+    >
+      <div id="dialog" class="dialog"></div>
+    </div>
+    <div id="toast" role="status"></div>
+    <audio id="audio" preload="metadata"></audio>
+    <script src="lucide.min.js"></script>
+    <script src="app.js"></script>
+    <script src="gsap.min.js"></script>
+    <script src="ScrollTrigger.min.js"></script>
+    <script src="lenis.min.js"></script>
+    <script src="solar.js"></script>
+    <script src="home.js"></script>
+    <script src="portal.js"></script>
+  </body>
+</html>
